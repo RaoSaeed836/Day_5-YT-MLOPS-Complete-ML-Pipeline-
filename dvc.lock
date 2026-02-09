@@ -5,8 +5,11 @@ stages:
     deps:
     - path: src/data_ingestion.py
       hash: md5
-      md5: 785aacf38eab402a027a913d59940e7d
-      size: 3673
+      md5: 5150d3b1f77e287f19bd4e3a4cbbba60
+      size: 3639
+    params:
+      params.yaml:
+        data_ingestion.test_size: 0.2
     outs:
     - path: data/raw
       hash: md5
@@ -41,38 +44,45 @@ stages:
       nfiles: 2
     - path: src/feature_engineering.py
       hash: md5
-      md5: 533a938a2bee162ef5a02496c3c2ce37
-      size: 3944
+      md5: cf8448c21ab5f64a81b288de0c331814
+      size: 3910
+    params:
+      params.yaml:
+        feature_engineering.max_features: 35
     outs:
     - path: data/processed
       hash: md5
-      md5: 75e218e1ef3eca0fbee7bf147502a2e7.dir
-      size: 1179996
+      md5: a8c07e8093dadb60b7a4d952b7a27628.dir
+      size: 834750
       nfiles: 2
   model_building:
     cmd: python src/model_building.py
     deps:
     - path: data/processed
       hash: md5
-      md5: 75e218e1ef3eca0fbee7bf147502a2e7.dir
-      size: 1179996
+      md5: a8c07e8093dadb60b7a4d952b7a27628.dir
+      size: 834750
       nfiles: 2
     - path: src/model_building.py
       hash: md5
-      md5: e588a7ccbea07b9814de62ac6faaf2cb
-      size: 4510
+      md5: 69b2d316ad84a4c9aaa36de45085a2aa
+      size: 4478
+    params:
+      params.yaml:
+        model_building.n_estimators: 24
+        model_building.random_state: 3
     outs:
     - path: models/model.pkl
       hash: md5
-      md5: a2de9e1321406fece90563f25282857c
-      size: 958228
+      md5: a4f3b28da92a0c57407002a10fa11ed9
+      size: 808139
   model_evaluation:
     cmd: python src/model_evaluation.py
     deps:
     - path: models/model.pkl
       hash: md5
-      md5: a2de9e1321406fece90563f25282857c
-      size: 958228
+      md5: a4f3b28da92a0c57407002a10fa11ed9
+      size: 808139
     - path: src/model_evaluation.py
       hash: md5
       md5: 4f2da109a0d3f6e170ec117321283e44
@@ -80,5 +90,5 @@ stages:
     outs:
     - path: reports/metrics.json
       hash: md5
-      md5: b25725806c770bb762e373a7bb6825b4
-      size: 136
+      md5: 9f0564ac870fbb8ac47d339fdad8928e
+      size: 144
